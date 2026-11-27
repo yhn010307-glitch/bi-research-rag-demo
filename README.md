@@ -2,9 +2,13 @@
 
 输入一个文献问题，点击回答中某个结论的来源编号，就能看到生成时实际采用的段落，再跳到原 PDF 页核对数字、单位和研究对象。项目将结构化 PDF 切块、混合检索、重排和带预算的证据组装接入同一个本地问答网页。开发环境已加载 **495 份 PDF、27,361 个知识块**。
 
-[**下载 77 秒完整演示（MP4）**](https://raw.githubusercontent.com/yhn010307-glitch/bi-research-rag-demo/4faa10778609d70a60428bffd285d065930d54f0/media/demo.mp4) · 00:00–00:37 看 RAG 从回答跳到论文原句，00:37 起展示科研 Agent。 视频为真实项目界面的历史结果回放，配中文字幕。
+## 文献问答操作演示
 
-[![项目演示动态预览](media/demo-preview.gif)](https://raw.githubusercontent.com/yhn010307-glitch/bi-research-rag-demo/4faa10778609d70a60428bffd285d065930d54f0/media/demo.mp4)
+46 秒全页操作录屏。加载该历史案例使用的知识库（53 篇文献、3,385 个知识块），输入问题，点击回答中的两处引用，再打开 PDF 第 3 页核对原句。页面操作为本次实录，回答来自已保存的 PB20 记录。画面中展示的训练方案出自 Juan Zhang 等人的研究。[论文原文](https://doi.org/10.1038/s41598-025-23267-6) · [原文许可](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
+https://github.com/user-attachments/assets/3afe1451-fb3c-475e-ba4f-72478e8605de
+
+[下载完整录屏（MP4）](https://raw.githubusercontent.com/yhn010307-glitch/bi-research-rag-demo/main/media/rag-demo.mp4) · [动图预览](media/rag-preview.gif)
 
 ## 一个可以查回原文的问题
 
