@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BI Research · 学术文献问答</title>
+  <meta name="description" content="本地学术文献RAG演示：提问、阅读回答、核对论文证据。">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/rendering.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">BR</span><span>BI Research</span></div>
+      <span class="subtitle">学术文献问答</span>
+      <span class="local-badge">本地演示</span>
+      <button id="about-button" class="plain-button about-button" type="button">项目与评测说明</button>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="知识库与示例问题">
+        <section><p class="eyebrow">当前知识库</p><h1>本地学术文献</h1><p class="muted small" id="snapshot-name">正在读取本地配置</p><p class="muted small" id="corpus-count"></p></section>
+        <section class="load-section"><p id="load-status" class="status" role="status">尚未加载</p><button type="button" id="load-button" class="secondary-button" disabled>加载知识库</button><p class="muted small">只读取已有索引，不自动解析PDF或重建。</p></section>
+        <section><p class="eyebrow">试一个问题</p><div class="examples"><button type="button" class="example-button" data-question="How many pages did each archive batch contain, and at what resolution were the pages scanned?">示例文档的扫描参数</button><button type="button" class="example-button" data-question="这些研究使用了哪些实验模型，主要限制是什么？">实验模型与研究限制</button><button type="button" class="example-button" data-question="文献中的实验数据来自什么来源？">实验数据来源</button></div></section>
+        <section class="model-info"><p class="eyebrow">当前模型</p><p class="small" id="embedding-name">向量模型：—</p><p class="small" id="generation-name">生成模型：—</p><p class="muted small" id="key-status">密钥只由服务端读取</p></section>
+      </aside>
+      <main class="conversation" aria-label="文献问答">
+        <div id="welcome" class="welcome"><div class="welcome-mark" aria-hidden="true">文</div><h2>从一个问题开始读论文</h2><p>回答之外，也把文献与原文放在你面前。</p><p class="muted small">先加载知识库，再选择一个示例或输入问题。</p></div>
+        <div id="question-panel" class="question-panel" hidden><p class="eyebrow">本次问题</p><p id="current-question"></p></div>
+        <article id="answer-panel" class="answer-panel" hidden><div class="answer-heading"><h2>回答</h2><span id="answer-status" class="muted small"></span></div><div id="answer-body" class="answer-body"></div><div id="answer-sources" class="source-chips" aria-label="本次来源"></div><p id="answer-meta" class="muted small"></p></article>
+        <p id="request-error" class="error-message" role="alert" hidden></p>
+        <p id="request-progress" class="progress-message" role="status" hidden></p>
+        <form id="question-form" class="question-form">
+          <label for="question-input" class="small">向文献提问</label>
+          <div class="composer"><textarea id="question-input" maxlength="2000" rows="3" placeholder="输入一个可由当前文献回答的问题" aria-describedby="input-hint"></textarea><div class="composer-footer"><span class="muted small" id="input-hint">单题问答 · 不自动重试</span><button id="ask-button" class="primary-button" type="submit" disabled>提问 <span aria-hidden="true">↑</span></button></div></div>
+          <p class="muted small privacy-note">提问会调用服务端配置的模型，可能消耗额度。回答的引用可定位，不代表结论已获人工确认。</p>
+        </form>
+      </main>
+      <aside class="evidence-panel" aria-label="证据核对">
+        <div class="evidence-heading"><h2>证据核对</h2><span id="evidence-count" class="muted small">0 条材料</span></div>
+        <p id="evidence-empty" class="muted">回答返回后，点击引用编号，在这里核对论文、页码和原文。</p>
+        <div id="evidence-list" class="evidence-list" aria-label="来源选择"></div>
+        <section id="source-detail" class="source-detail" hidden aria-live="polite">
+          <p class="eyebrow" id="source-id"></p><h3 id="source-title"></h3><p class="muted small" id="source-page"></p><p class="source-kind small" id="source-kind"></p>
+          <div id="quote-panel" hidden><p class="eyebrow">回答引用的短句</p><blockquote id="source-quote"></blockquote></div>
+          <details id="full-source" open><summary>完整模型材料</summary><div id="source-content" class="source-content"></div></details>
+          <a id="source-pdf" class="document-link" target="_blank" rel="noopener noreferrer" hidden>打开PDF对应页 ↗</a>
+          <p id="source-pdf-unavailable" class="muted small" hidden>此来源暂无法打开原PDF；仍可查看上方材料。</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-heading"><h2 id="about-title">项目与评测说明</h2><button id="about-close" type="button" class="plain-button">关闭</button></div><p>本地 PDF 保留标题、页码和原文位置。系统用关键词和向量取回候选段落，经重排后按预算装入完整段落，生成带来源编号的回答。</p><h3>如何核对</h3><p>点击回答里的编号，在证据区查看本次送入模型的原文和页码。点击 PDF 链接可打开原文件。</p><h3>历史评测</h3><p>在 QASPER 公开开发集的 122 条已有效评分的实质回答中，429/437 项主张获所给上下文完整支持，441/448 项主张与引用的连接获所引材料支持。数据范围与分母见仓库 README。</p></dialog>
+</body>
+</html>

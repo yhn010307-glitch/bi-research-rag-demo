@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+data/
+indices/
+models/
+logs/
+*.pdf
+*.sqlite*
+*.faiss
+*.safetensors
+.DS_Store
