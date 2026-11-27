@@ -2,9 +2,9 @@
 
 输入一个文献问题，点击回答中某个结论的来源编号，就能看到生成时实际采用的段落，再跳到原 PDF 页核对数字、单位和研究对象。项目将结构化 PDF 切块、混合检索、重排和带预算的证据组装接入同一个本地问答网页。开发环境已加载 **495 份 PDF、27,361 个知识块**。
 
-[**查看 77 秒演示视频（MP4）**](media/demo.mp4) · 00:00–00:37 看 RAG 从回答跳到论文原句，00:37 起展示科研 Agent。 视频为真实项目界面的历史结果回放，配中文字幕。
+[**下载 77 秒完整演示（MP4）**](https://raw.githubusercontent.com/yhn010307-glitch/bi-research-rag-demo/4faa10778609d70a60428bffd285d065930d54f0/media/demo.mp4) · 00:00–00:37 看 RAG 从回答跳到论文原句，00:37 起展示科研 Agent。 视频为真实项目界面的历史结果回放，配中文字幕。
 
-[![项目演示视频预览](media/demo-preview.jpg)](media/demo.mp4)
+[![项目演示动态预览](media/demo-preview.gif)](https://raw.githubusercontent.com/yhn010307-glitch/bi-research-rag-demo/4faa10778609d70a60428bffd285d065930d54f0/media/demo.mp4)
 
 ## 一个可以查回原文的问题
 
